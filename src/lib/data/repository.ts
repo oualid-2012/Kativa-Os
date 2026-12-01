@@ -32,6 +32,13 @@ async function getSupabaseContext(): Promise<{
   const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
 
+  // Vérifie si le schéma SQL (0001/0002) est bien déployé sur Supabase ; sinon bascule en Mode Démo sans crash
+  const { error: schemaError } = await supabase.from("warehouses").select("id").limit(1);
+  if (schemaError) {
+    console.warn("KATIVA OS: Supabase configuré mais schéma non prêt, bascule en Mode Démo:", schemaError.message);
+    return null;
+  }
+
   const {
     data: { user: authUser },
   } = await supabase.auth.getUser();
