@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F7F6;
+  --foreground: #18201E;
+  --surface: #FFFFFF;
+  --surface-muted: #EEF2F0;
+  --border: #DCE4E0;
+  --brand-deep: #173B32;
+  --brand-emerald: #237A57;
+  --brand-emerald-soft: #E8F3EE;
+  --charcoal-muted: #52635D;
+  --font-geist-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-geist-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-emerald: var(--brand-emerald);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid #237A57;
+  outline-offset: 2px;
+}
