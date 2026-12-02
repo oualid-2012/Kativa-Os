@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -232,8 +233,15 @@ export function AppShell({
           className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CE0B5] rounded-lg"
           onClick={() => setMobileDrawerOpen(false)}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#237A57] text-white shadow-sm">
-            <Boxes className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#237A57]/30 p-1.5 shadow-sm">
+            <Image
+              src="/logo-kativa-blanc.webp"
+              alt="KATIVA"
+              width={28}
+              height={28}
+              unoptimized
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <p className="text-sm font-bold tracking-wide text-white">KATIVA OS</p>
